@@ -1,0 +1,45 @@
+{
+  "event": {
+    "nama": "Segoro Topeng Kaliwungu 2026",
+    "subtitle": "Festival Budaya & Pesta Rakyat",
+    "lokasi": "Pantai Watu Pecak Kaliwungu, Lumajang",
+    "tanggal": "Sabtu, 15 Agustus 2026",
+    "waktu": "08.00 WIB s/d Selesai",
+    "tentang": "Segoro Topeng Kaliwungu merupakan festival budaya yang menampilkan seni tari topeng khas Lumajang sebagai bentuk pelestarian budaya lokal dan promosi wisata daerah.",
+    "maps_url": "https://maps.google.com/?q=Pantai+Watu+Pecak+Kaliwungu+Lumajang",
+    "maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15825.123456789!2d113.2!3d-8.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sLumajang!5e0!3m2!1sid!2sid!4v1234567890"
+  },
+  "rundown": [
+    { "jam": "08.00", "kegiatan": "Registrasi & Penyambutan Tamu" },
+    { "jam": "09.00", "kegiatan": "Pembukaan Acara" },
+    { "jam": "09.30", "kegiatan": "Sambutan Bupati Lumajang" },
+    { "jam": "10.00", "kegiatan": "Pertunjukan Topeng Kaliwungu" },
+    { "jam": "12.00", "kegiatan": "Penutupan & Ramah Tamah" }
+  ],
+  "tamu": {
+    "nama": "NAMA TAMU",
+    "kategori": "VVIP",
+    "kode_tiket": "STK-2026-VVIP-001",
+    "berlaku_untuk": 1
+  },
+  "buku_tamu": [
+    {
+      "nama": "Agus Setiawan",
+      "jabatan": "Kadis Parbud Lumajang",
+      "pesan": "Semoga acara berjalan lancar dan budaya kita semakin dikenal dunia.",
+      "waktu": "10 Mei 2026, 09.30 WIB"
+    },
+    {
+      "nama": "Siti Nurhaliza",
+      "jabatan": "Kecamatan Tempeh",
+      "pesan": "Lestarikan budayaku, maju daerahku!",
+      "waktu": "10 Mei 2026, 09.45 WIB"
+    },
+    {
+      "nama": "Heri Santoso",
+      "jabatan": "Komunitas Budaya Lumajang",
+      "pesan": "Bangga dengan budaya Topeng Kaliwungu.",
+      "waktu": "10 Mei 2026, 10.10 WIB"
+    }
+  ]
+}

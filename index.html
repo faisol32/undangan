@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Undangan Segoro Topeng Kaliwungu 2026</title>
+  <meta name="description" content="Undangan VVIP Segoro Topeng Kaliwungu 2026 - Festival Budaya & Pesta Rakyat" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-logo">
+    🎭<br/>
+    SEGORO TOPENG<br/>
+    <small style="font-size:0.7rem; letter-spacing:6px;">KALIWUNGU 2026</small>
+  </div>
+  <div class="loading-ornament"></div>
+  <div class="loading-bar">
+    <div class="loading-bar-fill"></div>
+  </div>
+  <div style="font-size:0.75rem; color: rgba(201,168,76,0.5); letter-spacing:2px; margin-top:8px;">Memuat Undangan...</div>
+</div>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="app-header" id="main-header" style="display:none;">
+    <div class="header-left">
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header-title">
+        <span class="main-title">SEGORO TOPENG</span>
+        <span class="sub-title">Kaliwungu 2026</span>
+      </div>
+    </div>
+    <div class="vvip-badge">VVIP</div>
+  </header>
+
+  <!-- ======================== -->
+  <!-- PAGE: COVER / BERANDA   -->
+  <!-- ======================== -->
+  <section id="page-beranda" class="page active">
+    <div class="cover-hero">
+      <div class="cover-image-placeholder"></div>
+      <div class="cover-bg"></div>
+      <div class="cover-pattern"></div>
+      <div class="topeng-deco"></div>
+
+      <div class="cover-content">
+        <div class="cover-logo-area">
+          <div class="logo-pemkab">🏛️</div>
+          <div style="text-align:center; flex:1;">
+            <div style="font-family:'Cinzel',serif; font-size:0.55rem; letter-spacing:2px; color:rgba(201,168,76,0.7); text-transform:uppercase;">Pemerintah Kabupaten</div>
+            <div style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:1px; color:var(--emas); font-weight:700;">LUMAJANG</div>
+          </div>
+          <div class="cover-vvip">VVIP</div>
+        </div>
+
+        <div class="ornament-line">
+          <div class="line"></div>
+          <div class="diamond"></div>
+          <div class="line right"></div>
+        </div>
+
+        <div class="undangan-label">— Undangan —</div>
+        <div class="cover-judul">SEGORO<br/>TOPENG</div>
+        <div class="cover-judul-sub">Kaliwungu</div>
+        <div class="cover-tahun">2026</div>
+
+        <div class="ornament-line" style="margin-top:12px;">
+          <div class="line"></div>
+          <div class="diamond"></div>
+          <div class="line right"></div>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="kepada-label">Kepada Yth,<br/>Bapak/Ibu/Saudara/i</div>
+        <div class="nama-tamu-display" id="cover-nama-tamu">NAMA TAMU</div>
+        <div style="height:1px; background: linear-gradient(90deg, transparent, var(--emas-gelap), transparent); margin: 12px 0;"></div>
+        <div class="dengan-hormat">Dengan hormat mengundang kehadiran<br/>Bapak/Ibu/Saudara/i pada acara</div>
+        <div class="event-name-cover">Segoro Topeng Kaliwungu 2026<br/>Festival Budaya & Pesta Rakyat</div>
+
+        <button class="btn-buka-undangan" onclick="bukaUndangan()">
+          <span>BUKA UNDANGAN</span>
+          <span class="btn-arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- PAGE: INFORMASI         -->
+  <!-- ======================== -->
+  <section id="page-informasi" class="page">
+    <div class="page-header">
+      <div class="page-title">Informasi Acara</div>
+      <div class="ornament-line" style="margin:10px auto 0;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div class="info-detail">
+          <div class="label">Lokasi</div>
+          <div class="value" id="info-lokasi">Pantai Watu Pecak Kaliwungu, Lumajang</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📅</div>
+        <div class="info-detail">
+          <div class="label">Tanggal</div>
+          <div class="value" id="info-tanggal">Sabtu, 15 Agustus 2026</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <div class="info-detail">
+          <div class="label">Waktu</div>
+          <div class="value" id="info-waktu">08.00 WIB s/d Selesai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tentang-section">
+      <div class="section-title">Tentang Acara</div>
+      <div class="ornament-line" style="margin:8px auto 12px;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+      <div class="tentang-text" id="info-tentang">
+        Segoro Topeng Kaliwungu merupakan festival budaya yang menampilkan seni tari topeng khas Lumajang sebagai bentuk pelestarian budaya lokal dan promosi wisata daerah.
+      </div>
+    </div>
+
+    <div class="event-image-section">
+      🎭
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- PAGE: RUNDOWN           -->
+  <!-- ======================== -->
+  <section id="page-rundown" class="page">
+    <div class="page-header">
+      <div class="page-title">Rundown Acara</div>
+      <div class="ornament-line" style="margin:10px auto 0;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+    </div>
+
+    <div class="rundown-list" id="rundown-list">
+      <!-- diisi JS -->
+    </div>
+
+    <div class="divider" style="margin: 24px 20px;"></div>
+
+    <div class="peta-section" style="margin: 0 20px;">
+      <div class="section-title">Peta Lokasi</div>
+      <div class="ornament-line" style="margin:8px auto 12px;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+      <div class="map-container">
+        <div class="map-placeholder">
+          <span style="font-size:2.5rem;">🗺️</span>
+          <span>Pantai Watu Pecak Kaliwungu</span>
+          <span style="opacity:0.6;">Lumajang, Jawa Timur</span>
+        </div>
+      </div>
+      <button class="btn-maps" id="btn-maps" onclick="bukaGoogleMaps()">
+        <span>📍</span>
+        <span>BUKA DI GOOGLE MAPS</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- PAGE: RSVP / KONFIRMASI -->
+  <!-- ======================== -->
+  <section id="page-rsvp" class="page">
+    <div class="page-header">
+      <div class="page-title">Konfirmasi Kehadiran</div>
+      <div class="ornament-line" style="margin:10px auto 0;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+    </div>
+
+    <div class="rsvp-section">
+      <p class="rsvp-desc">
+        Mohon konfirmasi kehadiran Bapak/Ibu/Saudara/i<br/>pada acara <strong style="color:var(--emas);">Segoro Topeng Kaliwungu 2026</strong>
+      </p>
+
+      <div class="rsvp-form">
+        <div class="form-group">
+          <label>👤 Nama Lengkap</label>
+          <input type="text" class="form-input" id="rsvp-nama" placeholder="Masukkan nama lengkap Anda" />
+        </div>
+        <div class="form-group">
+          <label>🏢 Instansi / Jabatan</label>
+          <input type="text" class="form-input" id="rsvp-instansi" placeholder="Instansi atau jabatan Anda" />
+        </div>
+        <div class="form-group">
+          <label>📱 Nomor HP / WhatsApp</label>
+          <input type="tel" class="form-input" id="rsvp-hp" placeholder="Contoh: 08123456789" />
+        </div>
+
+        <button class="btn-hadir" onclick="konfirmasiHadir()">
+          <span>✓</span>
+          <span>HADIR</span>
+        </button>
+        <button class="btn-tidak-hadir" onclick="konfirmasiTidakHadir()">
+          <span>✕</span>
+          <span>TIDAK HADIR</span>
+        </button>
+
+        <p class="privacy-note">
+          🔒 Data Anda aman dan hanya digunakan untuk keperluan acara ini.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider" style="margin: 28px 20px;"></div>
+
+    <!-- BUKU TAMU -->
+    <div class="page-header" style="padding-top:0;">
+      <div class="page-title">Buku Tamu</div>
+      <div class="ornament-line" style="margin:10px auto 0;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+    </div>
+
+    <div class="buku-tamu-section">
+      <p class="buku-tamu-intro">
+        Terima kasih atas kehadiran dan doa terbaik Bapak/Ibu/Saudara/i
+      </p>
+      <div class="pesan-list" id="pesan-list">
+        <!-- diisi JS -->
+      </div>
+      <button class="btn-tulis-pesan" onclick="openModal()">
+        <span>✏️</span>
+        <span>TULIS PESAN</span>
+      </button>
+    </div>
+
+    <div class="divider" style="margin: 28px 20px;"></div>
+
+    <!-- QR CODE -->
+    <div class="page-header" style="padding-top:0;">
+      <div class="page-title">QR Code Undangan</div>
+      <div class="ornament-line" style="margin:10px auto 0;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line right"></div>
+      </div>
+    </div>
+
+    <div class="qr-section">
+      <p class="qr-intro">
+        Tunjukkan QR Code ini saat registrasi di lokasi acara
+      </p>
+
+      <div class="qr-card">
+        <div class="kategori-label" id="qr-kategori">VVIP</div>
+        <div class="qr-code-container">
+          <div id="qr-code"></div>
+        </div>
+        <div class="qr-kode-tiket" id="qr-kode-tiket">STK-2026-VVIP-001</div>
+        <div class="qr-berlaku" id="qr-berlaku">Berlaku untuk 1 orang</div>
+      </div>
+
+      <div class="qr-nama-tamu">
+        <div class="label">NAMA TAMU</div>
+        <div class="nama" id="qr-nama-tamu-display">NAMA TAMU</div>
+      </div>
+
+      <button class="btn-download-qr" onclick="downloadQR()">
+        <span>💾</span>
+        <span>SIMPAN QR CODE</span>
+      </button>
+
+      <div class="topeng-dekorasi-qr">
+        🎭 🎭 🎭
+      </div>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav" id="bottom-nav" style="display:none;">
+  <button class="nav-item" id="nav-beranda" onclick="navigateTo('beranda')">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Beranda</span>
+  </button>
+  <button class="nav-item" id="nav-informasi" onclick="navigateTo('informasi')">
+    <span class="nav-icon">ℹ️</span>
+    <span class="nav-label">Informasi</span>
+  </button>
+  <button class="nav-item" id="nav-rundown" onclick="navigateTo('rundown')">
+    <span class="nav-icon">📋</span>
+    <span class="nav-label">Rundown</span>
+  </button>
+  <button class="nav-item" id="nav-rsvp" onclick="navigateTo('rsvp')">
+    <span class="nav-icon">✅</span>
+    <span class="nav-label">RSVP</span>
+  </button>
+</nav>
+
+<!-- MODAL: TULIS PESAN -->
+<div class="modal-overlay" id="modal-pesan">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✏️ TULIS PESAN</div>
+    <div class="modal-form">
+      <div class="form-group">
+        <label>👤 Nama Lengkap</label>
+        <input type="text" class="form-input" id="modal-nama" placeholder="Nama Anda" />
+      </div>
+      <div class="form-group">
+        <label>🏢 Instansi / Jabatan</label>
+        <input type="text" class="form-input" id="modal-jabatan" placeholder="Jabatan Anda" />
+      </div>
+      <div class="form-group">
+        <label>💬 Pesan</label>
+        <textarea class="form-input" id="modal-pesan-teks" rows="3" placeholder="Tuliskan pesan dan doa terbaik Anda..." style="resize:none; line-height:1.6;"></textarea>
+      </div>
+      <button class="btn-submit-pesan" onclick="submitPesan()">
+        <span>📨</span>
+        <span>KIRIM PESAN</span>
+      </button>
+      <button class="btn-close-modal" onclick="closeModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

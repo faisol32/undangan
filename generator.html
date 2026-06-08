@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Link Undangan - Segoro Topeng 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --merah: #6B0000;
+      --emas: #C9A84C;
+      --emas-muda: #E8C97A;
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --border: rgba(201,168,76,0.25);
+      --teks: #e8e8e8;
+      --teks-muted: #888;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--teks);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; }
+
+    /* HEADER */
+    .page-header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header .emoji { font-size: 2.5rem; margin-bottom: 8px; }
+
+    .page-header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--emas);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .page-header p { color: var(--teks-muted); font-size: 0.85rem; }
+
+    /* SECTION */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--emas);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* FORM */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    label {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--teks-muted);
+      text-transform: uppercase;
+    }
+
+    input, select {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--teks);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus { border-color: var(--emas); }
+    select option { background: #222; }
+
+    /* URL BASE */
+    .url-base-note {
+      font-size: 0.78rem;
+      color: var(--teks-muted);
+      margin-bottom: 6px;
+    }
+
+    /* BTN */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9C7A2C, var(--emas));
+      color: var(--merah);
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.3); }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.7rem;
+      border-radius: 8px;
+    }
+
+    .btn-copy {
+      background: rgba(201,168,76,0.12);
+      color: var(--emas);
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy:hover { background: rgba(201,168,76,0.22); }
+
+    .btn-wa {
+      background: #075e54;
+      color: #fff;
+    }
+
+    .btn-wa:hover { background: #128c7e; }
+
+    .btn-del {
+      background: rgba(180,30,30,0.15);
+      color: #e57373;
+      border: 1px solid rgba(180,30,30,0.2);
+    }
+
+    .btn-del:hover { background: rgba(180,30,30,0.28); }
+
+    /* RESULT BOX */
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-label {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--emas);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .result-url {
+      font-size: 0.8rem;
+      color: #aaa;
+      word-break: break-all;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* DAFTAR TAMU */
+    .tamu-empty {
+      text-align: center;
+      padding: 24px;
+      color: var(--teks-muted);
+      font-size: 0.85rem;
+    }
+
+    .tamu-table { width: 100%; border-collapse: collapse; }
+
+    .tamu-table th {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--emas);
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tamu-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+
+    .tamu-table tr:last-child td { border-bottom: none; }
+    .tamu-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    .badge-vvip { background: linear-gradient(135deg, #9C7A2C, #E8C97A); color: #3D0000; }
+    .badge-vip  { background: rgba(201,168,76,0.15); color: var(--emas); border: 1px solid var(--border); }
+    .badge-umum { background: rgba(255,255,255,0.08); color: #aaa; }
+
+    .td-actions { display: flex; gap: 6px; }
+
+    /* PANDUAN */
+    .panduan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panduan-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .panduan-no {
+      min-width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #9C7A2C, var(--emas));
+      color: var(--merah);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .panduan-teks { font-size: 0.85rem; color: #ccc; line-height: 1.6; padding-top: 3px; }
+    .panduan-teks code {
+      background: rgba(201,168,76,0.1);
+      color: var(--emas-muda);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    /* IMPORT CSV */
+    .import-area {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+    }
+
+    .import-area:hover { border-color: var(--emas); }
+    .import-area input { display: none; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #9C7A2C, var(--emas));
+      color: var(--merah);
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* EXPORT */
+    .export-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="emoji">🎭</div>
+    <h1>GENERATOR LINK UNDANGAN</h1>
+    <p>Segoro Topeng Kaliwungu 2026 — Buat link personal untuk setiap tamu</p>
+  </div>
+
+  <!-- PANDUAN -->
+  <div class="section">
+    <div class="section-title">📖 Cara Pakai</div>
+    <div class="panduan-list">
+      <div class="panduan-item">
+        <div class="panduan-no">1</div>
+        <div class="panduan-teks">Isi <strong>URL dasar</strong> undangan (alamat website tempat Anda upload file). Contoh: <code>https://namadomain.com/index.html</code></div>
+      </div>
+      <div class="panduan-item">
+        <div class="panduan-no">2</div>
+        <div class="panduan-teks">Isi nama tamu, kategori, dan nomor tiket → klik <strong>Generate Link</strong></div>
+      </div>
+      <div class="panduan-item">
+        <div class="panduan-no">3</div>
+        <div class="panduan-teks">Klik <strong>Salin Link</strong> atau langsung <strong>Kirim WhatsApp</strong> — nama tamu otomatis tampil di undangan</div>
+      </div>
+      <div class="panduan-item">
+        <div class="panduan-no">4</div>
+        <div class="panduan-teks">Semua tamu tersimpan di tabel bawah. Bisa export ke CSV untuk arsip.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM GENERATE -->
+  <div class="section">
+    <div class="section-title">⚙️ Generate Link Tamu</div>
+
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>🌐 URL Dasar Undangan</label>
+      <input type="url" id="url-base" placeholder="https://namadomain.com/index.html" />
+      <span style="font-size:0.72rem; color:var(--teks-muted); margin-top:4px;">
+        Jika masih lokal/testing, isi: <strong>http://127.0.0.1:5500/index.html</strong>
+      </span>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>👤 Nama Tamu</label>
+        <input type="text" id="input-nama" placeholder="Bapak Ahmad Fauzi" />
+      </div>
+      <div class="form-group">
+        <label>🏷️ Kategori</label>
+        <select id="input-kategori">
+          <option value="VVIP">VVIP</option>
+          <option value="VIP">VIP</option>
+          <option value="Umum">Umum</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>🎫 Kode Tiket</label>
+        <input type="text" id="input-tiket" placeholder="STK-2026-VVIP-001" />
+      </div>
+      <div class="form-group">
+        <label>👥 Berlaku Untuk</label>
+        <select id="input-untuk">
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
+          <option value="4">4 orang</option>
+          <option value="5">5 orang</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="generateLink()">
+      🔗 Generate Link Undangan
+    </button>
+
+    <!-- RESULT -->
+    <div class="result-box" id="result-box">
+      <div class="result-label">Link Undangan Personal:</div>
+      <div class="result-url" id="result-url"></div>
+      <div class="result-actions">
+        <button class="btn btn-sm btn-copy" onclick="salinLink()">📋 Salin Link</button>
+        <button class="btn btn-sm btn-wa" onclick="kirimWA()">💬 Kirim WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAFTAR TAMU -->
+  <div class="section">
+    <div class="section-title">
+      👥 Daftar Tamu
+      <span id="jumlah-tamu" style="background:rgba(201,168,76,0.15);color:var(--emas);border-radius:99px;padding:2px 10px;font-size:0.7rem;">0</span>
+    </div>
+
+    <div id="tamu-container">
+      <div class="tamu-empty" id="tamu-empty">
+        Belum ada tamu. Generate link pertama di atas!
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="tamu-table" id="tamu-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama</th>
+              <th>Kategori</th>
+              <th>Tiket</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tamu-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="export-row" id="export-row" style="display:none;">
+      <button class="btn btn-sm btn-copy" onclick="exportCSV()">📄 Export CSV</button>
+      <button class="btn btn-sm btn-del" onclick="hapusSemuaTamu()">🗑️ Hapus Semua</button>
+    </div>
+  </div>
+
+  <!-- IMPORT CSV -->
+  <div class="section">
+    <div class="section-title">📥 Import Daftar Tamu (CSV)</div>
+    <p style="font-size:0.8rem; color:var(--teks-muted); margin-bottom:12px;">
+      Format CSV: <code style="background:rgba(201,168,76,0.1);color:var(--emas-muda);padding:2px 6px;border-radius:4px;">nama,kategori,tiket,untuk</code><br/>
+      Contoh: <code style="background:rgba(201,168,76,0.1);color:var(--emas-muda);padding:2px 6px;border-radius:4px;">Bapak Ahmad,VVIP,STK-001,1</code>
+    </p>
+    <label class="import-area" for="file-csv">
+      <input type="file" id="file-csv" accept=".csv" onchange="importCSV(event)" />
+      <div style="font-size:2rem;margin-bottom:8px;">📂</div>
+      <div style="font-size:0.85rem;color:var(--teks-muted);">Klik atau drag file CSV ke sini</div>
+    </label>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ---- STATE ----
+  let daftarTamu = JSON.parse(localStorage.getItem('daftar_tamu_generator') || '[]');
+  let linkTerakhir = '';
+  let tamuTerakhir = null;
+  let noTiketCounter = daftarTamu.length + 1;
+
+  // ---- INIT ----
+  window.addEventListener('load', () => {
+    // Auto-generate kode tiket
+    updateAutoTiket();
+    renderTabel();
+
+    // Restore URL base
+    const savedUrl = localStorage.getItem('url_base_undangan');
+    if (savedUrl) document.getElementById('url-base').value = savedUrl;
+  });
+
+  document.getElementById('input-kategori').addEventListener('change', updateAutoTiket);
+
+  function updateAutoTiket() {
+    const kat = document.getElementById('input-kategori').value;
+    const no  = String(noTiketCounter).padStart(3, '0');
+    document.getElementById('input-tiket').value = `STK-2026-${kat}-${no}`;
+  }
+
+  // ---- GENERATE LINK ----
+  function generateLink() {
+    const urlBase  = document.getElementById('url-base').value.trim();
+    const nama     = document.getElementById('input-nama').value.trim();
+    const kategori = document.getElementById('input-kategori').value;
+    const tiket    = document.getElementById('input-tiket').value.trim();
+    const untuk    = document.getElementById('input-untuk').value;
+
+    if (!urlBase) { showToast('⚠️ Isi URL dasar undangan dulu'); document.getElementById('url-base').focus(); return; }
+    if (!nama)    { showToast('⚠️ Isi nama tamu'); document.getElementById('input-nama').focus(); return; }
+    if (!tiket)   { showToast('⚠️ Isi kode tiket'); return; }
+
+    // Simpan URL base
+    localStorage.setItem('url_base_undangan', urlBase);
+
+    // Build URL
+    const params = new URLSearchParams({ nama, kategori, tiket, untuk });
+    const link = `${urlBase}?${params.toString()}`;
+    linkTerakhir = link;
+    tamuTerakhir = { nama, kategori, tiket, untuk, link };
+
+    // Tampilkan result
+    document.getElementById('result-url').textContent = link;
+    document.getElementById('result-box').classList.add('show');
+
+    // Simpan ke daftar
+    daftarTamu.push({ nama, kategori, tiket, untuk, link });
+    localStorage.setItem('daftar_tamu_generator', JSON.stringify(daftarTamu));
+    noTiketCounter++;
+    renderTabel();
+    updateAutoTiket();
+
+    // Reset form nama
+    document.getElementById('input-nama').value = '';
+    document.getElementById('input-nama').focus();
+    showToast('✅ Link berhasil dibuat!');
+  }
+
+  // ---- SALIN LINK ----
+  function salinLink(link) {
+    const teks = link || linkTerakhir;
+    if (!teks) return;
+    navigator.clipboard.writeText(teks)
+      .then(() => showToast('📋 Link disalin!'))
+      .catch(() => {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = teks;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Link disalin!');
+      });
+  }
+
+  // ---- KIRIM WA ----
+  function kirimWA(link, nama) {
+    const teks = link || linkTerakhir;
+    const namaTamu = nama || (tamuTerakhir ? tamuTerakhir.nama : 'Bapak/Ibu');
+    if (!teks) return;
+
+    const urlBase = document.getElementById('url-base').value || '';
+    const pesan = encodeURIComponent(
+`Assalamu'alaikum / Selamat Pagi,
+
+Kepada Yth.
+*${namaTamu}*
+
+Dengan hormat, kami mengundang kehadiran Bapak/Ibu/Saudara/i pada acara:
+
+🎭 *SEGORO TOPENG KALIWUNGU 2026*
+Festival Budaya & Pesta Rakyat
+
+📅 Sabtu, 15 Agustus 2026
+📍 Pantai Watu Pecak Kaliwungu, Lumajang
+🕐 08.00 WIB - Selesai
+
+Silakan buka undangan digital Anda di:
+${teks}
+
+Atas kehadiran Bapak/Ibu/Saudara/i kami ucapkan terima kasih. 🙏`
+    );
+
+    window.open(`https://wa.me/?text=${pesan}`, '_blank');
+  }
+
+  // ---- RENDER TABEL ----
+  function renderTabel() {
+    const tbody    = document.getElementById('tamu-tbody');
+    const table    = document.getElementById('tamu-table');
+    const empty    = document.getElementById('tamu-empty');
+    const exportRow = document.getElementById('export-row');
+    const jumlah   = document.getElementById('jumlah-tamu');
+
+    jumlah.textContent = daftarTamu.length;
+
+    if (daftarTamu.length === 0) {
+      table.style.display = 'none';
+      empty.style.display = 'block';
+      exportRow.style.display = 'none';
+      return;
+    }
+
+    table.style.display = 'table';
+    empty.style.display = 'none';
+    exportRow.style.display = 'flex';
+
+    tbody.innerHTML = daftarTamu.map((t, i) => `
+      <tr>
+        <td style="color:var(--teks-muted); font-size:0.78rem;">${i + 1}</td>
+        <td><strong>${t.nama}</strong></td>
+        <td><span class="badge badge-${t.kategori.toLowerCase()}">${t.kategori}</span></td>
+        <td style="font-size:0.78rem; color:var(--teks-muted);">${t.tiket}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-sm btn-copy" onclick="salinLink('${escHtml(t.link)}')">📋</button>
+            <button class="btn btn-sm btn-wa" onclick="kirimWA('${escHtml(t.link)}', '${escHtml(t.nama)}')">💬</button>
+            <button class="btn btn-sm btn-del" onclick="hapusTamu(${i})">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function escHtml(str) {
+    return (str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+
+  // ---- HAPUS TAMU ----
+  function hapusTamu(index) {
+    daftarTamu.splice(index, 1);
+    localStorage.setItem('daftar_tamu_generator', JSON.stringify(daftarTamu));
+    renderTabel();
+    showToast('🗑️ Tamu dihapus');
+  }
+
+  function hapusSemuaTamu() {
+    if (!confirm('Hapus semua daftar tamu? Tindakan ini tidak bisa dibatalkan.')) return;
+    daftarTamu = [];
+    localStorage.setItem('daftar_tamu_generator', JSON.stringify(daftarTamu));
+    noTiketCounter = 1;
+    renderTabel();
+    showToast('🗑️ Semua tamu dihapus');
+  }
+
+  // ---- EXPORT CSV ----
+  function exportCSV() {
+    if (daftarTamu.length === 0) { showToast('⚠️ Belum ada data tamu'); return; }
+
+    const header = 'No,Nama,Kategori,Tiket,Untuk,Link';
+    const rows = daftarTamu.map((t, i) =>
+      `${i+1},"${t.nama}","${t.kategori}","${t.tiket}","${t.untuk} orang","${t.link}"`
+    );
+    const csv = [header, ...rows].join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'daftar-tamu-segoro-topeng-2026.csv';
+    link.click();
+    showToast('📄 CSV berhasil diunduh!');
+  }
+
+  // ---- IMPORT CSV ----
+  function importCSV(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const lines = e.target.result.split('\n').filter(l => l.trim());
+      const urlBase = document.getElementById('url-base').value.trim() || 'http://127.0.0.1:5500/index.html';
+      let imported = 0;
+
+      // Skip header jika ada
+      const start = lines[0].toLowerCase().includes('nama') ? 1 : 0;
+
+      lines.slice(start).forEach(line => {
+        const cols = line.split(',').map(c => c.replace(/"/g, '').trim());
+        if (cols.length < 1 || !cols[0]) return;
+
+        const nama     = cols[0];
+        const kategori = (cols[1] || 'VVIP').toUpperCase();
+        const tiket    = cols[2] || `STK-2026-${kategori}-${String(noTiketCounter).padStart(3,'0')}`;
+        const untuk    = cols[3] || '1';
+
+        const params = new URLSearchParams({ nama, kategori, tiket, untuk });
+        const link = `${urlBase}?${params.toString()}`;
+
+        daftarTamu.push({ nama, kategori, tiket, untuk, link });
+        noTiketCounter++;
+        imported++;
+      });
+
+      localStorage.setItem('daftar_tamu_generator', JSON.stringify(daftarTamu));
+      renderTabel();
+      showToast(`✅ ${imported} tamu berhasil diimport!`);
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  // ---- TOAST ----
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+</script>
+</body>
+</html>
